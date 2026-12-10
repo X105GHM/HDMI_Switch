@@ -11,8 +11,7 @@ namespace web
         esp_err_t status(httpd_req_t *request)
         {
             const auto state = infrared::status();
-            const auto boolean = [](bool value)
-            { return value ? "true" : "false"; };
+            const auto boolean = [](bool value){ return value ? "true" : "false"; };
             char json[384];
             std::snprintf(json, sizeof(json), R"({"pc":%s,"fireTv":%s,"busy":%s,"message":"%s"})", boolean(state.learned[0]), boolean(state.learned[1]), boolean(state.busy), state.message);
             httpd_resp_set_hdr(request, "Cache-Control", "no-store");
@@ -42,7 +41,8 @@ namespace web
         httpd_config_t config = HTTPD_DEFAULT_CONFIG();
         httpd_handle_t server{};
         ESP_ERROR_CHECK(httpd_start(&server, &config));
-        const httpd_uri_t routes[]{
+        const httpd_uri_t routes[]
+        {
             {"/api/status", HTTP_GET, status},
             {"/api/ir/scan", HTTP_POST, command<Action::scan, Input::pc>},
             {"/api/pc/learn", HTTP_POST, command<Action::learn, Input::pc>},

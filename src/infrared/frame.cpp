@@ -41,8 +41,8 @@ namespace infrared
 
     std::span<const rmt_symbol_word_t> Frame::encode(Playback &playback) const
     {
-        if (!valid())
-            return {};
+        if (!valid()) return {};
+
         for (std::size_t i = 0; i < count; i += 2)
         {
             auto &symbol = playback[i / 2];

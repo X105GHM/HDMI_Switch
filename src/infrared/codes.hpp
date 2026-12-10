@@ -4,8 +4,6 @@
 
 namespace infrared::codes
 {
-    // Captured twice per key from the UGREEN remote on GPIO8.
-    // NEC bytes in transmission order: address, inverted address, command, inverted command.
     inline constexpr std::array<std::uint8_t, 4> pc_bytes{0x80, 0x7f, 0x06, 0xf9};
     inline constexpr std::array<std::uint8_t, 4> fire_tv_bytes{0x80, 0x7f, 0x02, 0xfd};
 

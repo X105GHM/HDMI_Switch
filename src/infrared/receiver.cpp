@@ -110,8 +110,7 @@ namespace infrared::receiver
                 frame.durations[frame.count++] = static_cast<std::uint16_t>(duration);
                 previous = edge;
             }
-            else if (recording && previous.level == 1 &&
-                     esp_timer_get_time() - previous.time >= 12'000)
+            else if (recording && previous.level == 1 && esp_timer_get_time() - previous.time >= 12'000)
             {
                 if (frame.valid())
                 {
@@ -126,8 +125,10 @@ namespace infrared::receiver
         const bool lost_edges = overflow.load(std::memory_order_relaxed);
         if (lost_edges)
             result = ESP_ERR_INVALID_RESPONSE;
+
         if (result == ESP_ERR_TIMEOUT && edge_count)
             result = ESP_ERR_INVALID_RESPONSE;
+
         ESP_LOGI("receiver", "Edges=%u overflow=%d result=%s", edge_count, lost_edges, esp_err_to_name(result));
         print_frame(frame);
         return result;

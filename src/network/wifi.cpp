@@ -26,7 +26,7 @@ namespace network
     namespace
     {
         constexpr char tag[] = "wifi";
-        // ESP-IDF uses quarter-dBm units. This board connected reliably at 8.5 dBm.
+        // ESP-IDF uses quarter-dBm units. This board connected reliably at 8.5 dBm. 1/4 dB
         constexpr std::int8_t station_tx_power = 34;
 
         void on_event(void *, esp_event_base_t base, int32_t id, void *data)
